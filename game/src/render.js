@@ -424,9 +424,9 @@ function drawComplete(ctx, now) {
     if (cy < y + 486) text(ctx, `✓ ${label}`, cx, cy, 13.5, DIM, 'left', 500);
   });
   const hasNext = game.levelIndex < SCENES.length - 1;
-  if (hasNext) button(ctx, 'next', VIEW.w / 2 - 252, y + 478, 220, 46, 'Next picture →', { primary: true });
-  button(ctx, 'replay', VIEW.w / 2 - (hasNext ? 16 : 232), y + 478, 200, 46, '↻ Replay');
-  button(ctx, 'menu', VIEW.w / 2 + (hasNext ? 200 : 0), y + 478, 200, 46, '☰ Atelier');
+  if (hasNext) button(ctx, 'next', VIEW.w / 2 - 318, y + 478, 204, 46, 'Next picture →', { primary: true });
+  button(ctx, 'replay', VIEW.w / 2 - (hasNext ? 102 : 216), y + 478, 204, 46, '↻ Replay');
+  button(ctx, 'menu', VIEW.w / 2 + (hasNext ? 114 : 12), y + 478, 204, 46, '☰ Atelier');
 }
 
 function drawFailed(ctx) {
@@ -460,16 +460,16 @@ function drawPause(ctx) {
 
 function drawHelp(ctx) {
   shade(ctx);
-  const { x, y } = panelCard(ctx, 680, 520);
+  const { x, y } = panelCard(ctx, 680, 548);
   text(ctx, 'HOW TO PLAY', VIEW.w / 2, y + 52, 34, INK, 'center', 800, 'Georgia, serif');
   text(ctx, 'Two near-identical pictures. Click every difference — in either one.', VIEW.w / 2, y + 92, 17.5, DIM, 'center', 500);
   KEYS_HELP.forEach(([key, what], i) => {
-    const cy = y + 140 + i * 40;
+    const cy = y + 138 + i * 38;
     rr(ctx, x + 56, cy - 16, 190, 32, 8);
     ctx.fillStyle = 'rgba(90,120,190,0.30)';
     ctx.fill();
     text(ctx, key, x + 151, cy + 1, 15.5, AMBER, 'center', 800, 'system-ui, sans-serif');
     text(ctx, what, x + 268, cy + 1, 16.5, INK, 'left', 500);
   });
-  button(ctx, 'close-help', VIEW.w / 2 - 110, y + 452, 220, 46, 'Back to the pictures', { primary: true });
+  button(ctx, 'close-help', VIEW.w / 2 - 110, y + 486, 220, 46, 'Back to the pictures', { primary: true });
 }
